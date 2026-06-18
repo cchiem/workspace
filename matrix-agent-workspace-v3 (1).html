@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Matrix Agent · Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* =============================================================== */
+  /*  THEMES — five distinct palettes                                */
+  /* =============================================================== */
+
+  /* GLACIER — cool slate dark + ice cyan */
+  body[data-theme="glacier"] {
+    --bg-base: #0B0E13;
+    --bg-panel: #11151D;
+    --bg-elevated: #181D27;
+    --bg-hover: #1E2430;
+    --bg-active: #252C3A;
+    --border-subtle: #1C212C;
+    --border-default: #2A3140;
+    --border-strong: #3A4356;
+    --text-primary: #DCE2EC;
+    --text-secondary: #8A93A6;
+    --text-tertiary: #535B6D;
+    --text-disabled: #3F4554;
+    --accent: #7DD3FC;
+    --accent-hover: #93DCFE;
+    --accent-dim: rgba(125,211,252,0.10);
+    --accent-ring: rgba(125,211,252,0.4);
+    --success: #6EE7B7;
+    --warning: #FCD34D;
+    --danger: #FB7185;
+    --avatar-grad: linear-gradient(135deg, #4F46E5, #7DD3FC);
+    --diff-add-bg: rgba(110,231,183,0.08);
+    --diff-add-fg: #A7E3C7;
+    --diff-add-ln: rgba(110,231,183,0.5);
+    --diff-del-bg: rgba(251,113,133,0.07);
+    --diff-del-fg: #DA9AA3;
+    --diff-del-ln: rgba(251,113,133,0.5);
+    --pulse-color: rgba(110,231,183,0.6);
+  }
+
+  /* PLUM — near-black + soft violet */
+  body[data-theme="plum"] {
+    --bg-base: #0E0D11;
+    --bg-panel: #15131A;
+    --bg-elevated: #1C1A22;
+    --bg-hover: #23212C;
+    --bg-active: #2A2734;
+    --border-subtle: #211F28;
+    --border-default: #2F2C38;
+    --border-strong: #3F3C4B;
+    --text-primary: #E5E1E8;
+    --text-secondary: #948FA0;
+    --text-tertiary: #5A5664;
+    --text-disabled: #423E4A;
+    --accent: #A78BFA;
+    --accent-hover: #B69EFB;
+    --accent-dim: rgba(167,139,250,0.10);
+    --accent-ring: rgba(167,139,250,0.4);
+    --success: #86EFAC;
+    --warning: #FDE68A;
+    --danger: #FCA5A5;
+    --avatar-grad: linear-gradient(135deg, #7C3AED, #C4B5FD);
+    --diff-add-bg: rgba(134,239,172,0.07);
+    --diff-add-fg: #B5DDBB;
+    --diff-add-ln: rgba(134,239,172,0.5);
+    --diff-del-bg: rgba(252,165,165,0.07);
+    --diff-del-fg: #DCAAAA;
+    --diff-del-ln: rgba(252,165,165,0.5);
+    --pulse-color: rgba(134,239,172,0.5);
+  }
+
+  /* PAPER — light mode + cobalt */
+  body[data-theme="paper"] {
+    --bg-base: #FAFAF7;
+    --bg-panel: #F4F2EB;
+    --bg-elevated: #FFFFFF;
+    --bg-hover: #EBE9E0;
+    --bg-active: #E0DDD0;
+    --border-subtle: #E8E5D8;
+    --border-default: #D5D1C0;
+    --border-strong: #B5B0A0;
+    --text-primary: #1A1916;
+    --text-secondary: #66635A;
+    --text-tertiary: #95918A;
+    --text-disabled: #C8C4B8;
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-dim: rgba(37,99,235,0.08);
+    --accent-ring: rgba(37,99,235,0.3);
+    --success: #16A34A;
+    --warning: #CA8A04;
+    --danger: #DC2626;
+    --avatar-grad: linear-gradient(135deg, #1E40AF, #60A5FA);
+    --diff-add-bg: #E6F4EA;
+    --diff-add-fg: #166534;
+    --diff-add-ln: rgba(22,101,52,0.4);
+    --diff-del-bg: #FCE8E6;
+    --diff-del-fg: #991B1B;
+    --diff-del-ln: rgba(153,27,27,0.4);
+    --pulse-color: rgba(22,163,74,0.5);
+  }
+
+  /* PHTHALO — deep teal-black + mint */
+  body[data-theme="phthalo"] {
+    --bg-base: #0A1110;
+    --bg-panel: #0E1816;
+    --bg-elevated: #14211D;
+    --bg-hover: #1A2925;
+    --bg-active: #20322D;
+    --border-subtle: #17231F;
+    --border-default: #24342F;
+    --border-strong: #34453F;
+    --text-primary: #DCE5DF;
+    --text-secondary: #8A958E;
+    --text-tertiary: #525B55;
+    --text-disabled: #3A4540;
+    --accent: #5EEAD4;
+    --accent-hover: #74F0DC;
+    --accent-dim: rgba(94,234,212,0.10);
+    --accent-ring: rgba(94,234,212,0.35);
+    --success: #86EFAC;
+    --warning: #FDE68A;
+    --danger: #F87171;
+    --avatar-grad: linear-gradient(135deg, #0F766E, #5EEAD4);
+    --diff-add-bg: rgba(134,239,172,0.07);
+    --diff-add-fg: #B5DDBB;
+    --diff-add-ln: rgba(134,239,172,0.5);
+    --diff-del-bg: rgba(248,113,113,0.07);
+    --diff-del-fg: #D5A4A4;
+    --diff-del-ln: rgba(248,113,113,0.5);
+    --pulse-color: rgba(94,234,212,0.5);
+  }
+
+  /* CARBON — pure grayscale + magenta */
+  body[data-theme="carbon"] {
+    --bg-base: #0A0A0A;
+    --bg-panel: #111111;
+    --bg-elevated: #1A1A1A;
+    --bg-hover: #222222;
+    --bg-active: #2A2A2A;
+    --border-subtle: #1F1F1F;
+    --border-default: #2D2D2D;
+    --border-strong: #3D3D3D;
+    --text-primary: #EDEDED;
+    --text-secondary: #888888;
+    --text-tertiary: #525252;
+    --text-disabled: #3D3D3D;
+    --accent: #F472B6;
+    --accent-hover: #F687C2;
+    --accent-dim: rgba(244,114,182,0.10);
+    --accent-ring: rgba(244,114,182,0.35);
+    --success: #4ADE80;
+    --warning: #FACC15;
+    --danger: #F87171;
+    --avatar-grad: linear-gradient(135deg, #DB2777, #F472B6);
+    --diff-add-bg: rgba(74,222,128,0.06);
+    --diff-add-fg: #A0CFA0;
+    --diff-add-ln: rgba(74,222,128,0.4);
+    --diff-del-bg: rgba(248,113,113,0.06);
+    --diff-del-fg: #CFA0A0;
+    --diff-del-ln: rgba(248,113,113,0.4);
+    --pulse-color: rgba(74,222,128,0.5);
+  }
+
+  :root {
+    --sidebar-w: 268px;
+    --context-w: 384px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    transition: background 250ms ease;
+  }
+
+  /* Smooth color transitions when swapping themes */
+  .sidebar, .thread-wrap, .context-panel, .thread-header, .composer,
+  .ctx-tabs, .repo, .agent-card, .mem-entry, .tool-call, .msg,
+  .session-item, .icon-btn, .toolbar-btn, .send-btn, .new-session-btn,
+  .ctx-tab, .search-input, .composer textarea, .agent-chip, .agent-glyph,
+  .file-row, .tag, .tool-tag, .ctx-hint, .mem-stat {
+    transition: background-color 220ms ease, border-color 220ms ease, color 180ms ease;
+  }
+
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  .app {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr var(--context-w);
+    height: 100vh;
+  }
+
+  /* ============================================== */
+  /*  LEFT SIDEBAR                                  */
+  /* ============================================== */
+  .sidebar {
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .sidebar-header {
+    padding: 16px 14px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .logo-mark {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .logo-mark span {
+    background: var(--text-tertiary);
+    border-radius: 1px;
+    transition: background 200ms;
+  }
+  .logo-mark span:nth-child(1) { background: var(--accent); }
+  .logo-mark span:nth-child(4) { background: var(--text-primary); }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+  .logo-text .name {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .logo-text .org {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-actions { margin-left: auto; display: flex; gap: 4px; }
+  .icon-btn {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .icon-btn svg { width: 14px; height: 14px; }
+
+  .search-row { padding: 10px 12px; }
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 7px 10px 7px 30px;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 12.5px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--border-strong); }
+  .search-input::placeholder { color: var(--text-tertiary); }
+  .search-wrap svg {
+    position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
+    width: 13px; height: 13px; color: var(--text-tertiary); pointer-events: none;
+  }
+  .kbd-hint {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-tertiary);
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    padding: 1px 4px; border-radius: 3px;
+  }
+
+  .sessions { flex: 1; overflow-y: auto; padding: 4px 8px 12px; }
+  .sessions::-webkit-scrollbar { width: 6px; }
+  .sessions::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 3px; }
+
+  .group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 8px 6px;
+    font-weight: 500;
+  }
+
+  .session-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-secondary);
+    margin-bottom: 1px;
+    position: relative;
+  }
+  .session-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .session-item.active { background: var(--bg-active); color: var(--text-primary); }
+  .session-item.active::before {
+    content: ''; position: absolute; left: -8px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--accent); border-radius: 2px;
+  }
+  .session-title {
+    font-size: 13px; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; flex: 1; min-width: 0;
+  }
+  .session-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--text-tertiary);
+  }
+
+  .sidebar-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--avatar-grad);
+    display: grid; place-items: center;
+    color: var(--bg-base);
+    font-weight: 600; font-size: 11px; flex-shrink: 0;
+  }
+  .user-info { line-height: 1.2; min-width: 0; flex: 1; }
+  .user-info .name { font-size: 12.5px; font-weight: 500; color: var(--text-primary); }
+  .user-info .role { font-size: 11px; color: var(--text-tertiary); }
+
+  .new-session-btn {
+    margin: 8px 12px 4px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    background: transparent;
+    border: 1px dashed var(--border-default);
+    color: var(--text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer; font-family: inherit; font-size: 12.5px;
+    justify-content: center;
+  }
+  .new-session-btn:hover {
+    border-color: var(--accent-ring);
+    color: var(--text-primary);
+    background: var(--accent-dim);
+  }
+
+  /* ============================================== */
+  /*  CENTER — CONVERSATION                         */
+  /* ============================================== */
+  .thread-wrap {
+    background: var(--bg-base);
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .thread-header {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; gap: 14px;
+    background: var(--bg-base);
+  }
+  .thread-title-block { flex: 1; min-width: 0; }
+  .thread-title {
+    font-size: 14px; font-weight: 600;
+    letter-spacing: -0.005em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--text-primary);
+  }
+  .thread-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    margin-top: 2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 0 var(--pulse-color);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--pulse-color); }
+    50% { box-shadow: 0 0 0 4px transparent; }
+  }
+
+  .agent-stack { display: flex; align-items: center; }
+  .agent-chip {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--bg-base);
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 600;
+    color: var(--text-secondary);
+    margin-left: -6px;
+  }
+  .agent-chip:first-child { margin-left: 0; }
+  .agent-chip.active { color: var(--accent); border-color: var(--accent); }
+
+  .thread { flex: 1; overflow-y: auto; padding: 28px 0 24px; }
+  .thread::-webkit-scrollbar { width: 8px; }
+  .thread::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 4px; }
+
+  .thread-inner { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  .msg { margin-bottom: 24px; display: flex; gap: 12px; }
+  .msg-avatar {
+    width: 26px; height: 26px; border-radius: 6px;
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .msg.user .msg-avatar { background: var(--avatar-grad); color: var(--bg-base); }
+  .msg.agent .msg-avatar {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+  }
+  .msg.system .msg-avatar {
+    background: transparent;
+    border: 1px dashed var(--border-default);
+    color: var(--text-tertiary);
+  }
+  .msg-body { flex: 1; min-width: 0; }
+  .msg-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .msg-author { font-weight: 600; font-size: 12.5px; color: var(--text-primary); }
+  .msg-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--text-tertiary);
+    padding: 1px 5px;
+    background: var(--bg-elevated);
+    border-radius: 3px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .msg-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--text-tertiary); margin-left: auto;
+  }
+  .msg-content { color: var(--text-primary); font-size: 13.5px; line-height: 1.6; }
+  .msg-content p + p { margin-top: 10px; }
+  .msg-content code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--bg-elevated);
+    padding: 1px 5px; border-radius: 3px;
+    border: 1px solid var(--border-subtle);
+    color: var(--accent);
+  }
+
+  .tool-call {
+    margin-top: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-panel);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+  }
+  .tool-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+  }
+  .tool-icon { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
+  .tool-name { color: var(--text-primary); font-weight: 500; }
+  .tool-status {
+    margin-left: auto; font-size: 10px;
+    color: var(--success);
+    display: flex; align-items: center; gap: 4px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .tool-status.running { color: var(--accent); }
+  .tool-status .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .tool-body {
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    background: var(--bg-panel);
+  }
+  .tool-body .arg-key { color: var(--text-tertiary); }
+  .tool-body .arg-val { color: var(--accent); }
+
+  .diff {
+    margin-top: 8px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; line-height: 1.55;
+  }
+  .diff-row { padding: 1px 12px; display: flex; }
+  .diff-row .ln {
+    color: var(--text-tertiary);
+    width: 28px; flex-shrink: 0;
+    text-align: right; padding-right: 12px;
+  }
+  .diff-row.add { background: var(--diff-add-bg); color: var(--diff-add-fg); }
+  .diff-row.add .ln { color: var(--diff-add-ln); }
+  .diff-row.del { background: var(--diff-del-bg); color: var(--diff-del-fg); }
+  .diff-row.del .ln { color: var(--diff-del-ln); }
+  .diff-row.ctx { color: var(--text-secondary); }
+
+  .typing {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px; margin-top: 6px;
+  }
+  .typing .label {
+    font-size: 11px; color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .typing .dots { display: inline-flex; gap: 3px; margin-left: 4px; }
+  .typing .dots span {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--accent);
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+  .typing .dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing .dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Composer */
+  .composer {
+    padding: 12px 24px 20px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-base);
+  }
+  .composer-inner {
+    max-width: 720px; margin: 0 auto;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--bg-panel);
+    overflow: hidden;
+  }
+  .composer-inner:focus-within { border-color: var(--accent-ring); }
+  .composer textarea {
+    width: 100%; background: transparent; border: none; outline: none;
+    color: var(--text-primary);
+    font-family: inherit; font-size: 13.5px; line-height: 1.5;
+    resize: none;
+    padding: 12px 14px 4px;
+    min-height: 48px; max-height: 200px;
+  }
+  .composer textarea::placeholder { color: var(--text-tertiary); }
+
+  .composer-toolbar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 8px 8px;
+  }
+  .composer-toolbar .left { display: flex; gap: 2px; }
+  .toolbar-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-tertiary);
+    border-radius: var(--radius-sm);
+    cursor: pointer; font-family: inherit; font-size: 11.5px;
+  }
+  .toolbar-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--border-default);
+  }
+  .toolbar-btn svg { width: 13px; height: 13px; }
+  .toolbar-btn.active {
+    color: var(--accent);
+    border-color: var(--accent-ring);
+    background: var(--accent-dim);
+  }
+
+  .send-btn {
+    margin-left: auto;
+    padding: 6px 12px;
+    background: var(--accent);
+    color: var(--bg-base);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .send-btn:hover { background: var(--accent-hover); }
+  .send-btn .kbd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; opacity: 0.7; font-weight: 500;
+  }
+
+  /* ============================================== */
+  /*  RIGHT — CONTEXT                               */
+  /* ============================================== */
+  .context-panel {
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border-subtle);
+    display: flex; flex-direction: column; min-width: 0;
+  }
+
+  .ctx-tabs {
+    display: flex;
+    padding: 0 4px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-panel);
+  }
+  .ctx-tab {
+    flex: 1;
+    padding: 14px 12px 12px;
+    background: transparent; border: none;
+    color: var(--text-tertiary);
+    font-family: inherit; font-size: 12px; font-weight: 500;
+    cursor: pointer;
+    border-bottom: 1.5px solid transparent;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    position: relative;
+  }
+  .ctx-tab:hover { color: var(--text-secondary); }
+  .ctx-tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+  .ctx-tab .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--text-tertiary);
+    background: var(--bg-elevated);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .ctx-tab.active .count { background: var(--accent-dim); color: var(--accent); }
+
+  .ctx-content { flex: 1; overflow-y: auto; padding: 14px 14px 20px; }
+  .ctx-content::-webkit-scrollbar { width: 6px; }
+  .ctx-content::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 3px; }
+
+  .ctx-tab-panel { display: none; }
+  .ctx-tab-panel.active { display: block; }
+
+  .ctx-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ctx-section-title:not(:first-child) { margin-top: 22px; }
+
+  /* FILES (signature) */
+  .repo {
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: filter 280ms cubic-bezier(.2,.7,.2,1),
+                opacity 280ms cubic-bezier(.2,.7,.2,1),
+                background 220ms ease,
+                border-color 220ms ease,
+                box-shadow 220ms ease;
+    position: relative;
+  }
+  .repo:hover { border-color: var(--border-default); }
+
+  .repo.out-of-context {
+    filter: blur(1.5px) saturate(0.6);
+    opacity: 0.35;
+  }
+  .repo.out-of-context:hover { opacity: 0.55; filter: blur(0.8px) saturate(0.8); }
+
+  .repo.in-context {
+    border-color: var(--accent-ring);
+    background: linear-gradient(180deg, var(--accent-dim) 0%, var(--bg-elevated) 100%);
+    box-shadow: 0 0 0 1px var(--accent-ring), 0 8px 24px -12px var(--accent-dim);
+  }
+
+  .repo-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .repo-icon { width: 14px; height: 14px; color: var(--text-tertiary); flex-shrink: 0; }
+  .repo.in-context .repo-icon { color: var(--accent); }
+  .repo-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    color: var(--text-primary);
+    flex: 1; overflow: hidden; text-overflow: ellipsis;
+  }
+  .repo-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 1px 5px; border-radius: 3px;
+    background: var(--bg-base);
+  }
+  .repo.in-context .repo-status {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .repo-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .repo-meta .dot { opacity: 0.5; }
+
+  .repo-files {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .file-row {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-secondary);
+    padding: 3px 4px; border-radius: 3px;
+  }
+  .file-row:hover { background: var(--bg-base); color: var(--text-primary); }
+  .file-row .file-icon { width: 11px; height: 11px; color: var(--text-tertiary); flex-shrink: 0; }
+  .file-row .badge {
+    margin-left: auto; font-size: 9.5px;
+    padding: 0 5px; border-radius: 2px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .file-row .badge.modified { background: var(--accent-dim); color: var(--accent); }
+  .file-row .badge.new { background: var(--diff-add-bg); color: var(--success); }
+
+  /* AGENTS */
+  .agent-card {
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .agent-card:hover { border-color: var(--border-default); }
+  .agent-card.active {
+    border-color: var(--accent-ring);
+    background: linear-gradient(180deg, var(--accent-dim) 0%, var(--bg-elevated) 100%);
+  }
+  .agent-row { display: flex; align-items: center; gap: 10px; }
+  .agent-glyph {
+    width: 30px; height: 30px; border-radius: var(--radius-sm);
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600; font-size: 11px;
+    color: var(--text-primary);
+    flex-shrink: 0;
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+  }
+  .agent-card.active .agent-glyph {
+    background: var(--accent);
+    color: var(--bg-base);
+    border-color: var(--accent);
+  }
+  .agent-info { flex: 1; min-width: 0; }
+  .agent-name { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+  .agent-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; color: var(--text-tertiary); margin-top: 1px;
+  }
+  .agent-state {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .agent-state .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-tertiary); }
+  .agent-state.busy { color: var(--accent); }
+  .agent-state.busy .dot { background: var(--accent); animation: blink 1.2s infinite; }
+  .agent-state.idle { color: var(--success); }
+  .agent-state.idle .dot { background: var(--success); }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .agent-desc {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .agent-tools { margin-top: 8px; display: flex; gap: 4px; flex-wrap: wrap; }
+  .tool-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-secondary);
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    padding: 1px 6px; border-radius: 3px;
+  }
+
+  /* MEMORY */
+  .mem-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .mem-stat {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px 8px;
+  }
+  .mem-stat .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em; line-height: 1.1;
+  }
+  .mem-stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-top: 4px;
+  }
+  .mem-entry {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+  }
+  .mem-entry:hover { background: var(--bg-elevated); }
+  .mem-entry .title {
+    font-size: 13px; font-weight: 500; color: var(--text-primary);
+    margin-bottom: 3px; line-height: 1.35;
+  }
+  .mem-entry .preview {
+    font-size: 12px; color: var(--text-secondary); line-height: 1.45;
+    overflow: hidden; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    margin-bottom: 6px;
+  }
+  .mem-entry .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; color: var(--text-secondary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    padding: 1px 5px; border-radius: 3px;
+    text-transform: lowercase;
+  }
+  .mem-entry .ts {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--text-tertiary); margin-left: auto;
+  }
+
+  .ctx-hint {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: var(--bg-base);
+    border: 1px dashed var(--border-default);
+    border-radius: var(--radius-md);
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+  .ctx-hint .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  /* ============================================== */
+  /*  APPEARANCE PICKER (inside Settings modal)     */
+  /* ============================================== */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .theme-swatch-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 4px 7px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+  .theme-swatch-btn:hover { border-color: var(--border-strong); }
+  .theme-swatch-btn.active {
+    border-color: var(--accent-ring);
+    background: var(--accent-dim);
+  }
+  .theme-swatch-circle {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .theme-swatch-circle.glacier   { background: linear-gradient(135deg, #0B0E13 50%, #7DD3FC 50%); }
+  .theme-swatch-circle.plum      { background: linear-gradient(135deg, #0E0D11 50%, #A78BFA 50%); }
+  .theme-swatch-circle.paper     { background: linear-gradient(135deg, #FAFAF7 50%, #2563EB 50%); border-color: rgba(0,0,0,0.1); }
+  .theme-swatch-circle.phthalo   { background: linear-gradient(135deg, #0A1110 50%, #5EEAD4 50%); }
+  .theme-swatch-circle.carbon    { background: linear-gradient(135deg, #0A0A0A 50%, #F472B6 50%); }
+  .theme-swatch-btn .theme-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-tertiary);
+  }
+  .theme-swatch-btn.active .theme-name { color: var(--text-primary); }
+
+  /* ============================================== */
+  /*  RESPONSIVE                                    */
+  /* ============================================== */
+
+  /* Mobile top bar — hidden on desktop */
+  .mobile-topbar { display: none; }
+
+  /* Mobile bottom tab bar — hidden on desktop */
+  .mobile-tabbar { display: none; }
+
+  .scrim {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 150;
+  }
+  .scrim.open { display: block; }
+
+  /* Tablet: collapse the right context panel into a slide-over drawer */
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: var(--sidebar-w) 1fr; }
+
+    .context-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(384px, 88vw);
+      z-index: 160;
+      transform: translateX(100%);
+      transition: transform 220ms ease;
+      box-shadow: -12px 0 32px -12px rgba(0,0,0,0.4);
+    }
+    .context-panel.open { transform: translateX(0); }
+    #contextCloseBtn { display: grid !important; }
+    #contextOpenBtn { display: grid !important; }
+  }
+
+  /* Mobile: collapse sidebar too, stack everything, add top+bottom chrome */
+  @media (max-width: 760px) {
+    html, body { overflow: visible; height: auto; min-height: 100vh; }
+
+    .app {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .mobile-topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .mobile-topbar .logo-mark { width: 18px; height: 18px; }
+    .mobile-topbar .mt-title {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mobile-topbar .icon-btn { width: 30px; height: 30px; }
+    .mobile-topbar .icon-btn svg { width: 16px; height: 16px; }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(280px, 84vw);
+      z-index: 170;
+      transform: translateX(-100%);
+      transition: transform 220ms ease;
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    .thread-wrap { min-height: 0; }
+    .thread-header { padding: 10px 14px; }
+    .thread-header .agent-stack { display: none; }
+    .thread-title { font-size: 13px; }
+    .thread-subtitle { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .thread-inner { padding: 0 14px; }
+    .composer { padding: 10px 12px 14px; }
+    .composer-toolbar .toolbar-btn span { display: none; }
+    .composer-toolbar .toolbar-btn { padding: 6px; }
+    .composer-toolbar .toolbar-btn svg { margin: 0; }
+
+    .context-panel { width: 100vw; }
+
+    /* Bottom tab bar to jump straight to a context tab on mobile */
+    .mobile-tabbar {
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 140;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+    .mobile-tabbar button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      background: transparent;
+      border: none;
+      color: var(--text-tertiary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      border-radius: var(--radius-sm);
+    }
+    .mobile-tabbar button svg { width: 17px; height: 17px; }
+    .mobile-tabbar button.active { color: var(--accent); }
+
+    .composer { padding-bottom: calc(14px + 54px + env(safe-area-inset-bottom)); }
+  }
+
+  /* Settings modal on small screens */
+  @media (max-width: 560px) {
+    .modal-overlay { align-items: flex-end; }
+    .modal {
+      width: 100%;
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .theme-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* =============================================================== */
+  /*  FILES TAB — repo selector + VS Code-style tree                 */
+
+  /* =============================================================== */
+  .repo-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+  .repo-select:hover { border-color: var(--border-strong); }
+  .repo-select .repo-icon { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
+  .repo-select .repo-select-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  .repo-select .branch-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-secondary);
+    background: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    padding: 1px 6px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .repo-select .branch-pill svg { width: 9px; height: 9px; }
+  .repo-select .chev { width: 12px; height: 12px; color: var(--text-tertiary); flex-shrink: 0; }
+
+  .repo-picker {
+    display: none;
+    border: 1px solid var(--border-default);
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .repo-picker.open { display: block; }
+  .repo-picker-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .repo-picker-item:last-child { border-bottom: none; }
+  .repo-picker-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .repo-picker-item .dot-status {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text-tertiary); flex-shrink: 0;
+  }
+  .repo-picker-item.has-changes .dot-status { background: var(--warning); }
+
+  .git-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 2px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .git-stat { display: flex; align-items: center; gap: 4px; }
+  .git-stat.added { color: var(--success); }
+  .git-stat.modified { color: var(--accent); }
+  .git-stat.deleted { color: var(--danger); }
+  .git-summary .sep { color: var(--text-tertiary); }
+
+  .commit-box {
+    margin-top: 10px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+  .commit-box textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 9px 10px;
+    resize: none;
+    min-height: 40px;
+  }
+  .commit-box textarea::placeholder { color: var(--text-tertiary); }
+  .commit-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .commit-actions .stage-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+  }
+  .commit-btn {
+    margin-left: auto;
+    padding: 5px 11px;
+    background: var(--accent);
+    color: var(--bg-base);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .commit-btn:hover { background: var(--accent-hover); }
+
+  /* Tree */
+  .tree { margin-top: 4px; }
+  .tree-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-secondary);
+    user-select: none;
+  }
+  .tree-row:hover { background: var(--bg-hover); }
+  .tree-row.selected { background: var(--bg-active); color: var(--text-primary); }
+  .tree-row .twirl {
+    width: 12px; height: 12px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    transition: transform 150ms;
+  }
+  .tree-row .twirl.collapsed { transform: rotate(-90deg); }
+  .tree-row .node-icon { width: 13px; height: 13px; flex-shrink: 0; color: var(--text-tertiary); }
+  .tree-row.folder .node-icon { color: var(--accent); opacity: 0.85; }
+  .tree-row .node-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tree-row .node-name.changed { color: var(--accent); }
+  .tree-row .status-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .status-letter.M { color: var(--accent); }
+  .status-letter.A { color: var(--success); }
+  .status-letter.D { color: var(--danger); }
+  .status-letter.U { color: var(--text-tertiary); }
+
+  .tree-children { margin-left: 16px; }
+  .tree-children.collapsed { display: none; }
+
+  /* Inline diff viewer when a file is clicked */
+  .diff-viewer {
+    margin-top: 12px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-base);
+  }
+  .diff-viewer-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .diff-viewer-header .fname { color: var(--text-primary); font-weight: 500; flex: 1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .diff-viewer-header .close-diff {
+    width: 16px; height: 16px;
+    display: grid; place-items: center;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .diff-viewer-header .close-diff:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .diff-viewer-header .close-diff svg { width: 11px; height: 11px; }
+  .diff-viewer .diff { margin: 0; border: none; border-radius: 0; }
+
+  /* =============================================================== */
+  /*  SQL TAB                                                         */
+  /* =============================================================== */
+  .sql-conn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+  }
+  .sql-conn .conn-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 0 var(--pulse-color);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  .sql-conn .conn-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  .sql-conn .conn-text .db-name { color: var(--accent); }
+  .sql-conn .conn-latency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+  }
+
+  .schema-browser { margin-bottom: 16px; }
+  .schema-table {
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+  .schema-table-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+  }
+  .schema-table-header:hover { background: var(--bg-hover); }
+  .schema-table-header .twirl {
+    width: 11px; height: 11px;
+    color: var(--text-tertiary);
+    transition: transform 150ms;
+    flex-shrink: 0;
+  }
+  .schema-table-header .twirl.collapsed { transform: rotate(-90deg); }
+  .schema-table-header .tbl-icon { width: 12px; height: 12px; color: var(--accent); flex-shrink: 0; }
+  .schema-table-header .tbl-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  .schema-table-header .row-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+  }
+  .schema-cols {
+    padding: 2px 10px 8px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .schema-cols.collapsed { display: none; }
+  .schema-col {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 0;
+  }
+  .schema-col .col-name { color: var(--text-secondary); }
+  .schema-col .col-name.pk { color: var(--accent); }
+  .schema-col .col-type { color: var(--text-tertiary); margin-left: auto; }
+  .schema-col .key-icon { width: 9px; height: 9px; color: var(--accent); flex-shrink: 0; }
+
+  .sql-editor-wrap {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-base);
+    margin-bottom: 12px;
+  }
+  .sql-editor-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .sql-editor-header .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    flex: 1;
+  }
+  .run-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--accent);
+    color: var(--bg-base);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .run-btn:hover { background: var(--accent-hover); }
+  .run-btn svg { width: 10px; height: 10px; }
+  .sql-editor {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 80px;
+  }
+  .sql-editor .sql-kw { color: var(--accent); }
+
+  .sql-results {
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .sql-results-header {
+    display: flex;
+    align-items: center;
+    padding: 7px 10px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+  }
+  .sql-results-header .result-meta { color: var(--success); }
+  .sql-table-scroll { overflow-x: auto; }
+  .sql-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .sql-table th {
+    text-align: left;
+    padding: 6px 10px;
+    color: var(--text-tertiary);
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-default);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .sql-table td {
+    padding: 5px 10px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+  }
+  .sql-table tr:last-child td { border-bottom: none; }
+  .sql-table tr:hover td { background: var(--bg-hover); color: var(--text-primary); }
+  .sql-table td.null-val { color: var(--text-disabled); font-style: italic; }
+  .sql-table td.id-col { color: var(--accent); }
+
+  /* =============================================================== */
+  /*  SETTINGS MODAL                                                  */
+  /* =============================================================== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    width: 480px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 80px);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px -12px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .modal-header .modal-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  .modal-header .modal-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    margin-top: 2px;
+  }
+  .modal-close {
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .modal-close svg { width: 14px; height: 14px; }
+
+  .modal-body {
+    padding: 18px;
+    overflow-y: auto;
+  }
+  .modal-section { margin-bottom: 22px; }
+  .modal-section:last-child { margin-bottom: 0; }
+  .modal-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .modal-section-title svg { width: 11px; height: 11px; }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field-label .req { color: var(--danger); font-size: 10px; }
+  .field-input-wrap { position: relative; }
+  .field-input {
+    width: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    color: var(--text-primary);
+    padding: 8px 36px 8px 10px;
+    border-radius: var(--radius-md);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    outline: none;
+  }
+  .field-input:focus { border-color: var(--accent-ring); }
+  .field-input::placeholder { color: var(--text-tertiary); font-family: 'Inter', sans-serif; }
+  .field-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .field-toggle:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .field-toggle svg { width: 13px; height: 13px; }
+  .field-hint {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+  .field-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--success);
+    margin-top: 4px;
+  }
+  .field-status .dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+  .field-status.warn { color: var(--warning); }
+
+  .modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-footer .storage-note {
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .modal-footer .storage-note svg { width: 11px; height: 11px; flex-shrink: 0; }
+  .modal-save {
+    margin-left: auto;
+    padding: 7px 14px;
+    background: var(--accent);
+    color: var(--bg-base);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .modal-save:hover { background: var(--accent-hover); }
+</style>
+</head>
+<body data-theme="glacier">
+
+  <!-- Mobile-only top bar -->
+  <div class="mobile-topbar">
+    <button class="icon-btn" id="mobileSidebarBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="logo-mark"><span></span><span></span><span></span><span></span></div>
+    <span class="mt-title">Auth service refactor</span>
+    <button class="icon-btn" id="mobileSettingsBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <div class="app">
+
+  <!-- LEFT — SESSIONS -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark"><span></span><span></span><span></span><span></span></div>
+      <div class="logo-text">
+        <span class="name">Matrix Agent</span>
+        <span class="org">Internal · v0.42</span>
+      </div>
+      <div class="sidebar-actions">
+        <button class="icon-btn" title="Settings" id="settingsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" placeholder="Search sessions" />
+        <span class="kbd-hint">⌘K</span>
+      </div>
+    </div>
+
+    <button class="new-session-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New session
+    </button>
+
+    <nav class="sessions">
+      <div class="group-label">Today</div>
+      <div class="session-item active">
+        <span class="session-title">Auth service refactor</span>
+        <span class="session-meta">14:22</span>
+      </div>
+      <div class="session-item">
+        <span class="session-title">Postgres connection pool tuning</span>
+        <span class="session-meta">11:08</span>
+      </div>
+      <div class="session-item">
+        <span class="session-title">Generate test data · fraud-svc</span>
+        <span class="session-meta">09:41</span>
+      </div>
+
+      <div class="group-label">Yesterday</div>
+      <div class="session-item">
+        <span class="session-title">Port-forward to staging cluster</span>
+        <span class="session-meta">17:30</span>
+      </div>
+      <div class="session-item">
+        <span class="session-title">Review payment-gateway PR #842</span>
+        <span class="session-meta">15:12</span>
+      </div>
+      <div class="session-item">
+        <span class="session-title">Debug ACH webhook timeouts</span>
+        <span class="session-meta">10:55</span>
+      </div>
+
+      <div class="group-label">Last week</div>
+      <div class="session-item">
+        <span class="session-title">Migrate logging to OpenTelemetry</span>
+        <span class="session-meta">Thu</span>
+      </div>
+      <div class="session-item">
+        <span class="session-title">Compliance audit · Q1 report draft</span>
+        <span class="session-meta">Tue</span>
+      </div>
+      <div class="session-item">
+        <span class="session-title">Index design for transactions table</span>
+        <span class="session-meta">Mon</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">JD</div>
+      <div class="user-info">
+        <div class="name">J. Delgado</div>
+        <div class="role">Platform · Payments</div>
+      </div>
+      <button class="icon-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CENTER — CONVERSATION -->
+  <section class="thread-wrap">
+    <div class="thread-header">
+      <div class="thread-title-block">
+        <div class="thread-title">Auth service refactor</div>
+        <div class="thread-subtitle">
+          <span class="live-dot"></span>
+          <span>orchestrator → planner → executor · 1 repo in context</span>
+        </div>
+      </div>
+      <div class="agent-stack">
+        <span class="agent-chip">OR</span>
+        <span class="agent-chip">PL</span>
+        <span class="agent-chip active">EX</span>
+        <span class="agent-chip">RV</span>
+      </div>
+      <button class="icon-btn" title="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button class="icon-btn" title="Context panel" id="contextOpenBtn" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      </button>
+    </div>
+
+    <div class="thread" id="thread">
+      <div class="thread-inner">
+
+        <div class="msg system">
+          <div class="msg-avatar">M</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="msg-author">System</span>
+              <span class="msg-role">init</span>
+              <span class="msg-time">14:22:04</span>
+            </div>
+            <div class="msg-content" style="color: var(--text-secondary); font-size: 12.5px;">
+              Session started. <code>auth-service</code> loaded into context. 4 agents standing by.
+            </div>
+          </div>
+        </div>
+
+        <div class="msg user">
+          <div class="msg-avatar">JD</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="msg-author">Jamie</span>
+              <span class="msg-time">14:22:18</span>
+            </div>
+            <div class="msg-content">
+              <p>Refactor <code>auth-service</code> to use the new <code>TokenValidator</code> from the shared lib. Keep backwards compatibility for the v1 JWT format. Run the integration tests against staging when you're done.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg agent">
+          <div class="msg-avatar">OR</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="msg-author">Orchestrator</span>
+              <span class="msg-role">routing</span>
+              <span class="msg-time">14:22:21</span>
+            </div>
+            <div class="msg-content">
+              <p>Breaking this into three steps. Planner will draft the change, Executor will apply and test against staging, Reviewer will sign off before merge.</p>
+              <div class="tool-call">
+                <div class="tool-header">
+                  <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  <span class="tool-name">dispatch_plan</span>
+                  <span class="tool-status"><span class="dot"></span>done</span>
+                </div>
+                <div class="tool-body">
+                  <div><span class="arg-key">targets</span> <span class="arg-val">[planner, executor, reviewer]</span></div>
+                  <div><span class="arg-key">repo</span> <span class="arg-val">auth-service</span></div>
+                  <div><span class="arg-key">scope</span> <span class="arg-val">"TokenValidator migration + v1 compat"</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg agent">
+          <div class="msg-avatar">PL</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="msg-author">Planner</span>
+              <span class="msg-role">analyzing</span>
+              <span class="msg-time">14:22:34</span>
+            </div>
+            <div class="msg-content">
+              <p>Scanned <code>src/auth/</code>. The current validator is called in 3 places: <code>middleware.py:47</code>, <code>routes/login.py:112</code>, and <code>tasks/refresh.py:23</code>. We can swap the import and add a shim for v1 tokens.</p>
+              <p>Plan:</p>
+              <p>1. Add <code>TokenValidator</code> import from <code>visa_shared.auth</code><br>2. Replace <code>LegacyValidator</code> calls — preserve the v1 format detection<br>3. Add unit test for v1 fallback path<br>4. Run integration suite against <code>staging-us-east</code></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg agent">
+          <div class="msg-avatar">EX</div>
+          <div class="msg-body">
+            <div class="msg-meta">
+              <span class="msg-author">Executor</span>
+              <span class="msg-role">editing</span>
+              <span class="msg-time">14:22:51</span>
+            </div>
+            <div class="msg-content">
+              <p>Applying changes to <code>middleware.py</code>:</p>
+              <div class="tool-call">
+                <div class="tool-header">
+                  <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  <span class="tool-name">edit_file</span>
+                  <span class="tool-status"><span class="dot"></span>done</span>
+                </div>
+                <div class="diff">
+                  <div class="diff-row ctx"><span class="ln">45</span><span>from fastapi import Request, HTTPException</span></div>
+                  <div class="diff-row del"><span class="ln">46</span><span>from .legacy import LegacyValidator</span></div>
+                  <div class="diff-row add"><span class="ln">46</span><span>from visa_shared.auth import TokenValidator</span></div>
+                  <div class="diff-row ctx"><span class="ln">47</span><span></span></div>
+                  <div class="diff-row del"><span class="ln">48</span><span>validator = LegacyValidator(secret=settings.JWT_SECRET)</span></div>
+                  <div class="diff-row add"><span class="ln">48</span><span>validator = TokenValidator(</span></div>
+                  <div class="diff-row add"><span class="ln">49</span><span>&nbsp;&nbsp;&nbsp;&nbsp;secret=settings.JWT_SECRET, accept_v1=True</span></div>
+                  <div class="diff-row add"><span class="ln">50</span><span>)</span></div>
+                </div>
+              </div>
+
+              <div class="tool-call" style="margin-top: 10px;">
+                <div class="tool-header">
+                  <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <span class="tool-name">port_forward → staging-us-east</span>
+                  <span class="tool-status running"><span class="dot"></span>running</span>
+                </div>
+                <div class="tool-body">
+                  <div><span class="arg-key">cluster</span> <span class="arg-val">eks-staging-use1</span></div>
+                  <div><span class="arg-key">service</span> <span class="arg-val">auth-service:8443</span></div>
+                  <div><span class="arg-key">local</span> <span class="arg-val">localhost:8443</span></div>
+                </div>
+              </div>
+
+              <div class="typing">
+                <span class="label">Executor is running integration suite</span>
+                <span class="dots"><span></span><span></span><span></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="composer-inner">
+        <textarea placeholder="Message Matrix Agent — @mention an agent to direct your message" rows="2"></textarea>
+        <div class="composer-toolbar">
+          <div class="left">
+            <button class="toolbar-btn active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Orchestrator
+            </button>
+            <button class="toolbar-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Attach repo
+            </button>
+            <button class="toolbar-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              Memory
+            </button>
+          </div>
+          <button class="send-btn">
+            Send
+            <span class="kbd">⌘↵</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT — CONTEXT -->
+  <aside class="context-panel" id="contextPanel">
+    <div class="ctx-tabs">
+      <button class="icon-btn" id="contextCloseBtn" style="display:none; margin-right: 2px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <button class="ctx-tab" data-tab="memory">Memory <span class="count">128</span></button>
+      <button class="ctx-tab" data-tab="agents">Agents <span class="count">5</span></button>
+      <button class="ctx-tab active" data-tab="files">Files <span class="count">2</span></button>
+      <button class="ctx-tab" data-tab="sql">SQL <span class="count">●</span></button>
+    </div>
+
+    <div class="ctx-content">
+
+      <div class="ctx-tab-panel" data-panel="memory">
+        <div class="mem-stats">
+          <div class="mem-stat"><div class="num">128</div><div class="lbl">Entries</div></div>
+          <div class="mem-stat"><div class="num">14</div><div class="lbl">Sources</div></div>
+          <div class="mem-stat"><div class="num">2.4k</div><div class="lbl">Embeddings</div></div>
+        </div>
+
+        <div class="ctx-section-title">
+          <span>Retrieved for this turn</span>
+          <span class="mono" style="color: var(--accent);">4 hits</span>
+        </div>
+
+        <div class="mem-entry">
+          <div class="title">TokenValidator migration guide</div>
+          <div class="preview">Steps for moving from LegacyValidator to the shared lib's TokenValidator. Covers v1 backward compat, the accept_v1 flag, and known edge cases…</div>
+          <div class="meta">
+            <span class="tag">auth</span>
+            <span class="tag">runbook</span>
+            <span class="ts">2d ago</span>
+          </div>
+        </div>
+
+        <div class="mem-entry">
+          <div class="title">Staging cluster access patterns</div>
+          <div class="preview">How to port-forward into the staging EKS clusters from a local dev machine. Includes role assumption and the right kubeconfig…</div>
+          <div class="meta">
+            <span class="tag">infra</span>
+            <span class="tag">eks</span>
+            <span class="ts">5d ago</span>
+          </div>
+        </div>
+
+        <div class="mem-entry">
+          <div class="title">PR #842 — payment-gateway review notes</div>
+          <div class="preview">Reviewer flagged a missing null-check on the refund path. Resolution: added guard at line 217 before the audit log write…</div>
+          <div class="meta">
+            <span class="tag">review</span>
+            <span class="tag">payments</span>
+            <span class="ts">1w ago</span>
+          </div>
+        </div>
+
+        <div class="mem-entry">
+          <div class="title">Integration test conventions</div>
+          <div class="preview">Use pytest -m staging for the staging suite. Tests should clean up their own fixtures and avoid shared state with the e2e tier…</div>
+          <div class="meta">
+            <span class="tag">testing</span>
+            <span class="ts">3w ago</span>
+          </div>
+        </div>
+
+        <div class="ctx-hint">
+          <div class="label">Hint</div>
+          Memory is queried automatically each turn. Pin an entry to keep it in context across the whole session.
+        </div>
+      </div>
+
+      <div class="ctx-tab-panel" data-panel="agents">
+        <div class="ctx-section-title">
+          <span>Active in this session</span>
+          <span class="mono" style="color: var(--text-tertiary);">5 agents</span>
+        </div>
+
+        <div class="agent-card active">
+          <div class="agent-row">
+            <div class="agent-glyph">OR</div>
+            <div class="agent-info">
+              <div class="agent-name">Orchestrator</div>
+              <div class="agent-role">router · coordinates</div>
+            </div>
+            <div class="agent-state idle"><span class="dot"></span>idle</div>
+          </div>
+          <div class="agent-desc">Breaks user intent into steps and dispatches to the right specialist. Holds the overall plan.</div>
+          <div class="agent-tools">
+            <span class="tool-tag">dispatch_plan</span>
+            <span class="tool-tag">summarize</span>
+          </div>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-row">
+            <div class="agent-glyph">PL</div>
+            <div class="agent-info">
+              <div class="agent-name">Planner</div>
+              <div class="agent-role">analysis · scoping</div>
+            </div>
+            <div class="agent-state idle"><span class="dot"></span>idle</div>
+          </div>
+          <div class="agent-desc">Reads the codebase, drafts the change set, and produces a step-by-step before any code is touched.</div>
+          <div class="agent-tools">
+            <span class="tool-tag">search_repo</span>
+            <span class="tool-tag">read_file</span>
+            <span class="tool-tag">grep</span>
+          </div>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-row">
+            <div class="agent-glyph">EX</div>
+            <div class="agent-info">
+              <div class="agent-name">Executor</div>
+              <div class="agent-role">writes · runs</div>
+            </div>
+            <div class="agent-state busy"><span class="dot"></span>busy</div>
+          </div>
+          <div class="agent-desc">Applies edits, runs commands, hits the test suite, and reports back. The only agent with write access.</div>
+          <div class="agent-tools">
+            <span class="tool-tag">edit_file</span>
+            <span class="tool-tag">run_tests</span>
+            <span class="tool-tag">port_forward</span>
+            <span class="tool-tag">create_test_data</span>
+          </div>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-row">
+            <div class="agent-glyph">RV</div>
+            <div class="agent-info">
+              <div class="agent-name">Reviewer</div>
+              <div class="agent-role">verifies · gates</div>
+            </div>
+            <div class="agent-state idle"><span class="dot"></span>idle</div>
+          </div>
+          <div class="agent-desc">Reads diffs against your team's review checklist. Flags risk before anything leaves the workspace.</div>
+          <div class="agent-tools">
+            <span class="tool-tag">read_diff</span>
+            <span class="tool-tag">check_policy</span>
+          </div>
+        </div>
+
+        <div class="agent-card">
+          <div class="agent-row">
+            <div class="agent-glyph">AR</div>
+            <div class="agent-info">
+              <div class="agent-name">Archivist</div>
+              <div class="agent-role">memory · retrieval</div>
+            </div>
+            <div class="agent-state idle"><span class="dot"></span>idle</div>
+          </div>
+          <div class="agent-desc">Pulls relevant prior decisions, runbooks, and PR history from the knowledge base into each turn.</div>
+          <div class="agent-tools">
+            <span class="tool-tag">search_memory</span>
+            <span class="tool-tag">cite</span>
+          </div>
+        </div>
+
+        <div class="ctx-hint">
+          <div class="label">@mention to direct</div>
+          Type <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);">@planner</code> to skip routing and talk to an agent directly.
+        </div>
+      </div>
+
+      <div class="ctx-tab-panel active" data-panel="files">
+
+        <!-- Repo selector — drives focus/blur in chat -->
+        <div class="repo-select" id="repoSelectBtn">
+          <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7l10-5 10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="repo-select-name">auth-service</span>
+          <span class="branch-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            main
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <div class="repo-picker" id="repoPicker">
+          <div class="repo-picker-item has-changes" data-repo-name="auth-service" data-branch="main">
+            <span class="dot-status"></span> auth-service <span class="mono" style="margin-left:auto;color:var(--text-tertiary);font-size:10px;">2 changed</span>
+          </div>
+          <div class="repo-picker-item" data-repo-name="payment-gateway" data-branch="main">
+            <span class="dot-status"></span> payment-gateway
+          </div>
+          <div class="repo-picker-item" data-repo-name="fraud-detection" data-branch="release/24.q2">
+            <span class="dot-status"></span> fraud-detection
+          </div>
+          <div class="repo-picker-item" data-repo-name="user-mgmt-api" data-branch="main">
+            <span class="dot-status"></span> user-mgmt-api
+          </div>
+          <div class="repo-picker-item" data-repo-name="compliance-logs" data-branch="main">
+            <span class="dot-status"></span> compliance-logs
+          </div>
+        </div>
+
+        <div class="git-summary">
+          <span class="git-stat modified">● 2 modified</span>
+          <span class="git-stat added">● 1 added</span>
+          <span class="sep">·</span>
+          <span class="mono" style="color: var(--text-tertiary);">ahead of origin by 0</span>
+        </div>
+
+        <div class="ctx-section-title">
+          <span>Explorer</span>
+          <span class="mono" style="color: var(--text-tertiary);">auth-service/</span>
+        </div>
+
+        <div class="tree" id="fileTree">
+          <!-- src/ -->
+          <div class="tree-row folder" data-toggle="src">
+            <svg class="twirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="node-name">src</span>
+          </div>
+          <div class="tree-children" id="children-src">
+            <div class="tree-row folder" data-toggle="auth">
+              <svg class="twirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span class="node-name">auth</span>
+            </div>
+            <div class="tree-children" id="children-auth">
+              <div class="tree-row file" data-file="src/auth/middleware.py" data-status="M">
+                <span style="width:12px;flex-shrink:0;"></span>
+                <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                <span class="node-name changed">middleware.py</span>
+                <span class="status-letter M">M</span>
+              </div>
+              <div class="tree-row folder" data-toggle="routes">
+                <svg class="twirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span class="node-name">routes</span>
+              </div>
+              <div class="tree-children" id="children-routes">
+                <div class="tree-row file" data-file="src/auth/routes/login.py" data-status="M">
+                  <span style="width:12px;flex-shrink:0;"></span>
+                  <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  <span class="node-name changed">login.py</span>
+                  <span class="status-letter M">M</span>
+                </div>
+                <div class="tree-row file" data-file="src/auth/routes/logout.py">
+                  <span style="width:12px;flex-shrink:0;"></span>
+                  <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                  <span class="node-name">logout.py</span>
+                </div>
+              </div>
+              <div class="tree-row file" data-file="src/auth/legacy.py" data-status="D">
+                <span style="width:12px;flex-shrink:0;"></span>
+                <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                <span class="node-name changed">legacy.py</span>
+                <span class="status-letter D">D</span>
+              </div>
+              <div class="tree-row file" data-file="src/auth/__init__.py">
+                <span style="width:12px;flex-shrink:0;"></span>
+                <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                <span class="node-name">__init__.py</span>
+              </div>
+            </div>
+            <div class="tree-row file" data-file="src/main.py">
+              <span style="width:12px;flex-shrink:0;"></span>
+              <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              <span class="node-name">main.py</span>
+            </div>
+          </div>
+
+          <!-- tests/ -->
+          <div class="tree-row folder" data-toggle="tests">
+            <svg class="twirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="node-name">tests</span>
+          </div>
+          <div class="tree-children" id="children-tests">
+            <div class="tree-row file" data-file="tests/test_v1_compat.py" data-status="A">
+              <span style="width:12px;flex-shrink:0;"></span>
+              <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              <span class="node-name changed">test_v1_compat.py</span>
+              <span class="status-letter A">A</span>
+            </div>
+            <div class="tree-row file" data-file="tests/test_middleware.py">
+              <span style="width:12px;flex-shrink:0;"></span>
+              <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              <span class="node-name">test_middleware.py</span>
+            </div>
+          </div>
+
+          <!-- root files -->
+          <div class="tree-row file" data-file="pyproject.toml">
+            <span style="width:12px;flex-shrink:0;"></span>
+            <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            <span class="node-name">pyproject.toml</span>
+          </div>
+          <div class="tree-row file" data-file="README.md">
+            <span style="width:12px;flex-shrink:0;"></span>
+            <svg class="node-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            <span class="node-name">README.md</span>
+          </div>
+        </div>
+
+        <!-- Inline diff viewer, populated on file click -->
+        <div class="diff-viewer" id="diffViewer" style="display:none;">
+          <div class="diff-viewer-header">
+            <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span class="fname" id="diffFname">src/auth/middleware.py</span>
+            <span class="close-diff" id="diffClose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </span>
+          </div>
+          <div class="diff">
+            <div class="diff-row ctx"><span class="ln">45</span><span>from fastapi import Request, HTTPException</span></div>
+            <div class="diff-row del"><span class="ln">46</span><span>from .legacy import LegacyValidator</span></div>
+            <div class="diff-row add"><span class="ln">46</span><span>from visa_shared.auth import TokenValidator</span></div>
+            <div class="diff-row ctx"><span class="ln">47</span><span></span></div>
+            <div class="diff-row del"><span class="ln">48</span><span>validator = LegacyValidator(secret=settings.JWT_SECRET)</span></div>
+            <div class="diff-row add"><span class="ln">48</span><span>validator = TokenValidator(</span></div>
+            <div class="diff-row add"><span class="ln">49</span><span>&nbsp;&nbsp;&nbsp;&nbsp;secret=settings.JWT_SECRET, accept_v1=True</span></div>
+            <div class="diff-row add"><span class="ln">50</span><span>)</span></div>
+          </div>
+        </div>
+
+        <!-- Commit box -->
+        <div class="commit-box">
+          <textarea placeholder="Commit message (3 files staged)"></textarea>
+          <div class="commit-actions">
+            <span class="stage-count">3 staged · 0 unstaged</span>
+            <button class="commit-btn">Commit</button>
+          </div>
+        </div>
+
+        <div class="ctx-hint">
+          <div class="label">How focus works</div>
+          The repo selected here is what's in context for the agents. Switch repos any time — the previous one is dimmed in chat, not deleted.
+        </div>
+      </div>
+
+      <!-- =========== SQL =========== -->
+      <div class="ctx-tab-panel" data-panel="sql">
+
+        <div class="sql-conn">
+          <span class="conn-dot"></span>
+          <span class="conn-text">Connected to <span class="db-name">test-matrix</span> via port-forward</span>
+          <span class="conn-latency">12ms</span>
+        </div>
+
+        <div class="ctx-section-title">
+          <span>Schema</span>
+          <span class="mono" style="color: var(--text-tertiary);">public</span>
+        </div>
+
+        <div class="schema-browser">
+          <div class="schema-table">
+            <div class="schema-table-header" data-toggle-schema="users">
+              <svg class="twirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="tbl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="tbl-name">users</span>
+              <span class="row-count">12.4k rows</span>
+            </div>
+            <div class="schema-cols" id="schema-cols-users">
+              <div class="schema-col">
+                <svg class="key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                <span class="col-name pk">id</span><span class="col-type">uuid</span>
+              </div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">email</span><span class="col-type">varchar</span></div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">status</span><span class="col-type">enum</span></div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">created_at</span><span class="col-type">timestamptz</span></div>
+            </div>
+          </div>
+
+          <div class="schema-table">
+            <div class="schema-table-header" data-toggle-schema="tokens">
+              <svg class="twirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="tbl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="tbl-name">auth_tokens</span>
+              <span class="row-count">48.1k rows</span>
+            </div>
+            <div class="schema-cols collapsed" id="schema-cols-tokens">
+              <div class="schema-col">
+                <svg class="key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                <span class="col-name pk">id</span><span class="col-type">uuid</span>
+              </div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">user_id</span><span class="col-type">uuid</span></div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">token_version</span><span class="col-type">int</span></div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">expires_at</span><span class="col-type">timestamptz</span></div>
+            </div>
+          </div>
+
+          <div class="schema-table">
+            <div class="schema-table-header" data-toggle-schema="sessions">
+              <svg class="twirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="tbl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span class="tbl-name">sessions</span>
+              <span class="row-count">3.2k rows</span>
+            </div>
+            <div class="schema-cols collapsed" id="schema-cols-sessions">
+              <div class="schema-col">
+                <svg class="key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                <span class="col-name pk">id</span><span class="col-type">uuid</span>
+              </div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">user_id</span><span class="col-type">uuid</span></div>
+              <div class="schema-col"><span style="width:9px;"></span><span class="col-name">ip_address</span><span class="col-type">inet</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctx-section-title">
+          <span>Query</span>
+        </div>
+
+        <div class="sql-editor-wrap">
+          <div class="sql-editor-header">
+            <span class="label">editor</span>
+            <button class="run-btn" id="runQueryBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Run
+            </button>
+          </div>
+          <textarea class="sql-editor" id="sqlEditor" spellcheck="false">SELECT id, email, status, created_at
+FROM users
+WHERE status = 'active'
+ORDER BY created_at DESC
+LIMIT 5;</textarea>
+        </div>
+
+        <div class="sql-results">
+          <div class="sql-results-header">
+            <span class="result-meta">5 rows</span>&nbsp;in 18ms
+          </div>
+          <div class="sql-table-scroll">
+            <table class="sql-table">
+              <thead>
+                <tr><th>id</th><th>email</th><th>status</th><th>created_at</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="id-col">8f2a...e91c</td><td>j.delgado@visa.com</td><td>active</td><td>2026-06-19 09:14:02</td></tr>
+                <tr><td class="id-col">3b7d...4f0a</td><td>r.chen@visa.com</td><td>active</td><td>2026-06-19 08:52:31</td></tr>
+                <tr><td class="id-col">c91e...22b7</td><td>a.okafor@visa.com</td><td>active</td><td>2026-06-18 22:10:45</td></tr>
+                <tr><td class="id-col">5d4a...88e1</td><td>m.silva@visa.com</td><td>active</td><td>2026-06-18 19:33:09</td></tr>
+                <tr><td class="id-col">f01c...b3d2</td><td>t.nguyen@visa.com</td><td>active</td><td>2026-06-18 16:02:54</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ctx-hint">
+          <div class="label">Connection</div>
+          Queries run read-only against test-matrix over the active port-forward. Agents can also query this directly via the <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);">run_sql</code> tool.
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+</div>
+
+<!-- Mobile-only bottom tab bar -->
+<div class="mobile-tabbar">
+  <button class="mt-tab active" data-mt="thread">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Thread
+  </button>
+  <button class="mt-tab" data-mt="memory">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14 2 14 8 20 8"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+    Memory
+  </button>
+  <button class="mt-tab" data-mt="agents">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Agents
+  </button>
+  <button class="mt-tab" data-mt="files">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    Files
+  </button>
+  <button class="mt-tab" data-mt="sql">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+    SQL
+  </button>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal-overlay" id="settingsOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Settings</div>
+        <div class="modal-sub">Local environment configuration</div>
+      </div>
+      <div class="modal-close" id="modalCloseBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="modal-section">
+        <div class="modal-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Repository
+        </div>
+        <div class="field">
+          <div class="field-label">Local directory path</div>
+          <div class="field-input-wrap">
+            <input class="field-input" type="text" value="/Users/jdelgado/dev/visa-platform" />
+          </div>
+          <div class="field-hint">Matrix Agent watches this directory for git repos.</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          API tokens
+        </div>
+
+        <div class="field">
+          <div class="field-label">Claude API token <span class="req">required</span></div>
+          <div class="field-input-wrap">
+            <input class="field-input" type="password" value="sk-ant-api03-••••••••••••••••••••" id="claudeToken" />
+            <span class="field-toggle" data-toggle-for="claudeToken">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+          </div>
+          <div class="field-status"><span class="dot"></span>Verified · connected</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Jira API token</div>
+          <div class="field-input-wrap">
+            <input class="field-input" type="password" value="ATATT3xFfGF0••••••••••••••••" id="jiraToken" />
+            <span class="field-toggle" data-toggle-for="jiraToken">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+          </div>
+          <div class="field-status"><span class="dot"></span>Verified · visa.atlassian.net</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          test-matrix database
+        </div>
+        <div class="field">
+          <div class="field-label">Connection string</div>
+          <div class="field-input-wrap">
+            <input class="field-input" type="password" value="postgres://readonly:••••••@localhost:5432/test_matrix" id="dbConn" />
+            <span class="field-toggle" data-toggle-for="dbConn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+          </div>
+          <div class="field-hint">Routed through the active port-forward to staging.</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          Appearance
+        </div>
+        <div class="field">
+          <div class="field-label">Theme</div>
+          <div class="theme-grid" id="themeGrid">
+            <button class="theme-swatch-btn active" data-set="glacier">
+              <span class="theme-swatch-circle glacier"></span>
+              <span class="theme-name">Glacier</span>
+            </button>
+            <button class="theme-swatch-btn" data-set="plum">
+              <span class="theme-swatch-circle plum"></span>
+              <span class="theme-name">Plum</span>
+            </button>
+            <button class="theme-swatch-btn" data-set="paper">
+              <span class="theme-swatch-circle paper"></span>
+              <span class="theme-name">Paper</span>
+            </button>
+            <button class="theme-swatch-btn" data-set="phthalo">
+              <span class="theme-swatch-circle phthalo"></span>
+              <span class="theme-name">Phthalo</span>
+            </button>
+            <button class="theme-swatch-btn" data-set="carbon">
+              <span class="theme-swatch-circle carbon"></span>
+              <span class="theme-name">Carbon</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <span class="storage-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Stored locally, never synced
+      </span>
+      <button class="modal-save" id="modalSaveBtn">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Theme switcher (now lives inside Settings modal)
+  document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.set;
+      document.body.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-swatch-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.ctx-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll('.ctx-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.ctx-tab-panel').forEach(p => {
+        p.classList.toggle('active', p.dataset.panel === target);
+      });
+    });
+  });
+
+  // Repo focus
+  document.querySelectorAll('.repo').forEach(repo => {
+    repo.addEventListener('click', () => {
+      document.querySelectorAll('.repo').forEach(r => {
+        r.classList.remove('in-context');
+        r.classList.add('out-of-context');
+        r.querySelector('.repo-status').textContent = 'idle';
+      });
+      repo.classList.remove('out-of-context');
+      repo.classList.add('in-context');
+      repo.querySelector('.repo-status').textContent = 'in context';
+      const countEl = document.querySelector('.ctx-tab[data-tab="files"] .count');
+      if (countEl) countEl.textContent = '1/5';
+    });
+  });
+
+  // Sessions
+  document.querySelectorAll('.session-item').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.session-item').forEach(x => x.classList.remove('active'));
+      s.classList.add('active');
+    });
+  });
+
+  // Composer
+  const ta = document.querySelector('.composer textarea');
+  if (ta) {
+    ta.addEventListener('input', () => {
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(ta.scrollHeight, 200) + 'px';
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      document.querySelector('.search-input')?.focus();
+    }
+    if (e.key === 'Escape') {
+      document.getElementById('settingsOverlay')?.classList.remove('open');
+      document.getElementById('sidebar')?.classList.remove('open');
+      document.getElementById('contextPanel')?.classList.remove('open');
+      document.getElementById('scrim')?.classList.remove('open');
+    }
+  });
+
+  // ---- Settings modal ----
+  const settingsBtn = document.getElementById('settingsBtn');
+  const settingsOverlay = document.getElementById('settingsOverlay');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalSaveBtn = document.getElementById('modalSaveBtn');
+
+  settingsBtn?.addEventListener('click', () => settingsOverlay.classList.add('open'));
+  modalCloseBtn?.addEventListener('click', () => settingsOverlay.classList.remove('open'));
+  modalSaveBtn?.addEventListener('click', () => settingsOverlay.classList.remove('open'));
+  settingsOverlay?.addEventListener('click', (e) => {
+    if (e.target === settingsOverlay) settingsOverlay.classList.remove('open');
+  });
+
+  document.querySelectorAll('.field-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.toggleFor;
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+  });
+
+  // ---- Repo picker dropdown (Files tab) ----
+  const repoSelectBtn = document.getElementById('repoSelectBtn');
+  const repoPicker = document.getElementById('repoPicker');
+  repoSelectBtn?.addEventListener('click', () => repoPicker.classList.toggle('open'));
+  document.querySelectorAll('.repo-picker-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const name = item.dataset.repoName;
+      const branch = item.dataset.branch;
+      document.querySelector('.repo-select-name').textContent = name;
+      document.querySelector('.repo-select .branch-pill').lastChild.textContent = ' ' + branch;
+      repoPicker.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (repoPicker && !repoPicker.contains(e.target) && !repoSelectBtn.contains(e.target)) {
+      repoPicker.classList.remove('open');
+    }
+  });
+
+  // ---- File tree expand/collapse ----
+  document.querySelectorAll('.tree-row.folder').forEach(row => {
+    row.addEventListener('click', () => {
+      const key = row.dataset.toggle;
+      const children = document.getElementById('children-' + key);
+      const twirl = row.querySelector('.twirl');
+      if (children) children.classList.toggle('collapsed');
+      if (twirl) twirl.classList.toggle('collapsed');
+    });
+  });
+
+  // ---- File click → diff viewer ----
+  const diffViewer = document.getElementById('diffViewer');
+  const diffFname = document.getElementById('diffFname');
+  document.querySelectorAll('.tree-row.file').forEach(row => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('.tree-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+      const status = row.dataset.status;
+      if (status) {
+        diffFname.textContent = row.dataset.file;
+        diffViewer.style.display = 'block';
+      } else {
+        diffViewer.style.display = 'none';
+      }
+    });
+  });
+  document.getElementById('diffClose')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    diffViewer.style.display = 'none';
+    document.querySelectorAll('.tree-row').forEach(r => r.classList.remove('selected'));
+  });
+
+  // ---- SQL schema browser toggle ----
+  document.querySelectorAll('.schema-table-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const key = header.dataset.toggleSchema;
+      const cols = document.getElementById('schema-cols-' + key);
+      const twirl = header.querySelector('.twirl');
+      if (cols) cols.classList.toggle('collapsed');
+      if (twirl) twirl.classList.toggle('collapsed');
+    });
+  });
+
+  // ---- SQL run button (mock) ----
+  document.getElementById('runQueryBtn')?.addEventListener('click', () => {
+    const header = document.querySelector('.sql-results-header');
+    if (header) {
+      header.innerHTML = '<span class="result-meta">5 rows</span>&nbsp;in ' + (10 + Math.floor(Math.random()*30)) + 'ms';
+    }
+  });
+
+  // =========================================================
+  // RESPONSIVE: sidebar drawer, context drawer, scrim, bottom tabbar
+  // =========================================================
+  const sidebarEl = document.getElementById('sidebar');
+  const contextPanelEl = document.getElementById('contextPanel');
+  const scrimEl = document.getElementById('scrim');
+
+  function closeAllDrawers() {
+    sidebarEl?.classList.remove('open');
+    contextPanelEl?.classList.remove('open');
+    scrimEl?.classList.remove('open');
+  }
+
+  function openSidebar() {
+    sidebarEl?.classList.add('open');
+    scrimEl?.classList.add('open');
+  }
+
+  function openContextPanel() {
+    contextPanelEl?.classList.add('open');
+    scrimEl?.classList.add('open');
+  }
+
+  document.getElementById('mobileSidebarBtn')?.addEventListener('click', openSidebar);
+  document.getElementById('contextOpenBtn')?.addEventListener('click', openContextPanel);
+  document.getElementById('contextCloseBtn')?.addEventListener('click', closeAllDrawers);
+  scrimEl?.addEventListener('click', closeAllDrawers);
+
+  // Mobile settings shortcut in the top bar opens the same modal
+  document.getElementById('mobileSettingsBtn')?.addEventListener('click', () => {
+    settingsOverlay?.classList.add('open');
+  });
+
+  // Picking a session on mobile closes the drawer afterward
+  document.querySelectorAll('.session-item').forEach(s => {
+    s.addEventListener('click', () => {
+      if (window.innerWidth <= 760) closeAllDrawers();
+    });
+  });
+
+  // Bottom tab bar: Thread vs. a context tab (opens the drawer on that tab)
+  document.querySelectorAll('.mt-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mt-tab').forEach(t => t.classList.toggle('active', t === tab));
+      const key = tab.dataset.mt;
+      if (key === 'thread') {
+        closeAllDrawers();
+        return;
+      }
+      // Activate the matching context tab, then open the drawer
+      document.querySelectorAll('.ctx-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === key));
+      document.querySelectorAll('.ctx-tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === key));
+      openContextPanel();
+    });
+  });
+
+  // Keep context-tab clicks (desktop) in sync with the bottom tabbar state
+  document.querySelectorAll('.ctx-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mt-tab').forEach(t => t.classList.toggle('active', t.dataset.mt === tab.dataset.tab));
+    });
+  });
+
+  // Resize guard: drop drawer-open state if the viewport grows back past breakpoints
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1100) closeAllDrawers();
+  });
+</script>
+
+</body>
+</html>
